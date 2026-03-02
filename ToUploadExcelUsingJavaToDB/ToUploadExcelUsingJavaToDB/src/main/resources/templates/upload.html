@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Upload Customer Excel</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Upload Customer Excel File</h2>
+
+    <form th:action="@{/upload-customer-data}" 
+          method="post" 
+          enctype="multipart/form-data">
+
+        <input type="file" name="file" required />
+        <br><br>
+        <button type="submit">Upload</button>
+
+    </form>
+
+    <br>
+
+    <!-- Success / Error Message -->
+    <div th:if="${message}"
+         th:text="${message}">
+    </div>
+
+</div>
+
+</body>
+</html>
